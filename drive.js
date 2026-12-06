@@ -33,6 +33,7 @@ window.myNotes = (() => {
             method, headers: {Authorization: "Bearer " + token}, cache:"no-store", redirect:"error"
         });
         if (current !== generation) throw new Error("Session changed.");
+        if (response.status === 401) throw new Error("Google session expired. Connect again.");
         if (!response.ok) throw new Error("Google Drive request failed (HTTP " + response.status + ").");
         return response;
     }
