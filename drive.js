@@ -81,11 +81,18 @@ window.myNotes = (() => {
                 const src=node.getAttribute("src")||"";
                 if(!/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(src))return;
                 el.src=src; el.alt="Embedded report image";
+                const width=node.getAttribute("width");
+                if(width && /^[1-9][0-9]{0,9}$/.test(width) && Number(width)<=2147483647)
+                    el.width=Number(width);
             }
             for(const property of ["color","backgroundColor","textAlign"]) {
                 const value=node.style[property];
                 if(value && !/url|var|expression/i.test(value)) el.style[property]=value;
             }
+            if(node.classList.contains("ql-font-serif")) el.style.fontFamily="Georgia, 'Times New Roman', serif";
+            if(node.classList.contains("ql-font-monospace")) el.style.fontFamily="Monaco, 'Courier New', monospace";
+            const size=node.style.fontSize;
+            if(/^(14|16|18|24|28|32)px$/.test(size)) el.style.fontSize=size;
             for(const child of node.childNodes)copy(child,el);
             parent.append(el);
         }
